@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小芽启蒙" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>小芽启蒙乐园 · 1岁宝宝亲子早教</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏：大图标模块切换 + 家长防误触角 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div class="brand-text">
+          <h1>小芽启蒙乐园</h1>
+          <span class="brand-sub" id="langBadge">中英双语</span>
+        </div>
+      </div>
+
+      <nav class="module-nav" aria-label="启蒙模块">
+        <button class="nav-btn active" data-module="animals" type="button">
+          <span class="nav-emoji">🐱</span>
+          <span>动物与车</span>
+        </button>
+        <button class="nav-btn" data-module="family" type="button">
+          <span class="nav-emoji">👨‍👩‍👧</span>
+          <span>认家人</span>
+        </button>
+        <button class="nav-btn" data-module="books" type="button">
+          <span class="nav-emoji">📚</span>
+          <span>绘本馆</span>
+        </button>
+        <button class="nav-btn" data-module="body" type="button">
+          <span class="nav-emoji">👀</span>
+          <span>身体部位</span>
+        </button>
+        <button class="nav-btn" data-module="habits" type="button">
+          <span class="nav-emoji">🪥</span>
+          <span>好习惯</span>
+        </button>
+        <button class="nav-btn" data-module="doodle" type="button">
+          <span class="nav-emoji">🎨</span>
+          <span>彩虹画板</span>
+        </button>
+        <button class="nav-btn" data-module="colors" type="button">
+          <span class="nav-emoji">🍎</span>
+          <span>颜色水果</span>
+        </button>
+        <button class="nav-btn" data-module="toys" type="button">
+          <span class="nav-emoji">🫧</span>
+          <span>泡泡与琴</span>
+        </button>
+        <button class="nav-btn" data-module="flashcards" type="button">
+          <span class="nav-emoji">📖</span>
+          <span>双语闪卡</span>
+        </button>
+        <button class="nav-btn" data-module="games" type="button">
+          <span class="nav-emoji">🎮</span>
+          <span>小游戏</span>
+        </button>
+        <button class="nav-btn" data-module="lullaby" type="button">
+          <span class="nav-emoji">🌙</span>
+          <span>睡前哄睡</span>
+        </button>
+        <button class="nav-btn" data-module="math" type="button">
+          <span class="nav-emoji">🔢</span>
+          <span>加减法</span>
+        </button>
+        <button class="nav-btn" data-module="poetry" type="button">
+          <span class="nav-emoji">📜</span>
+          <span>古诗词</span>
+        </button>
+      </nav>
+
+      <div class="parent-controls">
+        <button class="icon-btn" id="stageFullBtn" type="button" title="当前项目全屏沉浸模式">
+          ⛶
+        </button>
+        <button class="icon-btn" id="muteBtn" type="button" title="开关声音">
+          🔊
+        </button>
+        <button
+          class="parent-hold-btn"
+          id="parentBtn"
+          type="button"
+          title="家长长按 1.2 秒打开设置（防宝宝误触）"
+        >
+          <span class="hold-fill" id="parentHoldFill"></span>
+          <span class="hold-label">🔒 家长设置</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 全屏沉浸模式右上角悬浮退出按钮 -->
+    <button type="button" class="floating-exit-full hidden" id="exitStageFullBtn" title="退出全屏">
+      ✕ 退出全屏
+    </button>
+
+    <!-- 底部/顶部温和提示条 -->
+    <div class="keyboard-hint" id="keyboardHint">
+      💡 亲子小贴士：点击卡片，或让宝宝轻轻拍打键盘任意键，都会有声音和动画反馈哦！
+    </div>
+
+    <!-- 主舞台 -->
+    <main class="stage" id="stage" aria-live="polite"></main>
+
+    <!-- 漂浮反馈粒子层 -->
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+  </div>
+
+  <!-- 超大动画剧场（点击卡片后放大演出） -->
+  <div class="spotlight-overlay hidden" id="spotlightOverlay" aria-live="polite">
+    <div class="spotlight-card" id="spotlightCard">
+      <div class="spotlight-scene" id="spotlightScene" aria-hidden="true"></div>
+      <div class="spotlight-props" id="spotlightProps" aria-hidden="true"></div>
+      <div class="spotlight-sound hidden" id="spotlightSound"></div>
+      <button type="button" class="spotlight-hero-btn" id="spotlightHeroBtn" title="再点一次，再演一遍！">
+        <div class="spotlight-hero" id="spotlightHero"></div>
+      </button>
+      <div class="spotlight-zh" id="spotlightZh"></div>
+      <div class="spotlight-en" id="spotlightEn"></div>
+      <div class="spotlight-hint">点中间大图案可以再演一次，点旁边返回</div>
+    </div>
+  </div>
+
+  <!-- 家长设置弹窗 -->
+  <div class="modal-backdrop hidden" id="parentModal" role="dialog" aria-modal="true" aria-labelledby="parentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="parentModalTitle">家长设置与护眼控制</h2>
+        <button class="close-btn" id="closeParentModal" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">语音播报语言</label>
+        <div class="segmented" id="langSegmented">
+          <button type="button" data-lang="both" class="seg-btn active">中英双语</button>
+          <button type="button" data-lang="zh" class="seg-btn">仅中文</button>
+          <button type="button" data-lang="en" class="seg-btn">仅英文</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">播报语速（推荐超慢启蒙，英语更清晰）</label>
+        <div class="segmented" id="speedSegmented">
+          <button type="button" data-speed="slow" class="seg-btn active">超慢启蒙</button>
+          <button type="button" data-speed="medium" class="seg-btn">舒缓</button>
+          <button type="button" data-speed="normal" class="seg-btn">正常</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">护眼定时提醒（建议每次 5 分钟）</label>
+        <div class="segmented" id="timerSegmented">
+          <button type="button" data-minutes="5" class="seg-btn active">5 分钟</button>
+          <button type="button" data-minutes="10" class="seg-btn">10 分钟</button>
+          <button type="button" data-minutes="0" class="seg-btn">不定时</button>
+        </div>
+        <p class="setting-note" id="timerStatus">护眼倒计时：05:00</p>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">首页模块开关（按宝宝年龄自由隐藏/显示）</label>
+        <div class="preset-row" id="modulePresetRow">
+          <button type="button" class="preset-chip" data-preset="age1">👶 1岁精选</button>
+          <button type="button" class="preset-chip" data-preset="all">🌟 全部显示</button>
+          <button type="button" class="preset-chip" data-preset="bedtime">🌙 睡前模式</button>
+        </div>
+        <div class="module-toggle-grid" id="moduleToggleGrid"></div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">全屏亲子模式</label>
+        <button type="button" class="action-btn" id="fullscreenBtn">进入 / 退出全屏</button>
+      </div>
+
+      <div class="setting-tips">
+        <strong>1岁宝宝共玩建议：</strong>
+        <ul>
+          <li>家长在旁指认并跟读，效果远好于让宝宝独自看屏幕。</li>
+          <li>宝宝喜欢拍打键盘，本软件已开启“全键盘友好互动”，拍哪儿都不会误操作。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 护眼休息提醒蒙层 -->
+  <div class="rest-overlay hidden" id="restOverlay" role="dialog" aria-modal="true">
+    <div class="rest-card">
+      <div class="rest-moon">🌙</div>
+      <h2>小眼睛休息一下啦</h2>
+      <p>玩得真开心！和爸爸妈妈一起看看远处、喝口水吧。</p>
+      <button type="button" class="action-btn" id="resumeFromRestBtn">家长点击继续（重新计时）</button>
+    </div>
+  </div>
+
+  <script src="js/voice-map.js"></script>
+  <script src="js/books-voice-map.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/books-data.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/poems-1.js"></script>
+  <script src="js/poems-2.js"></script>
+  <script src="js/poetry.js"></script>
+  <script src="js/early-play.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

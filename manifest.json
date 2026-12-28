@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "小芽启蒙乐园 - 1岁宝宝亲子早教",
+  "version": "1.0.0",
+  "description": "专为1岁左右宝宝设计的护眼、中英双语、极简因果互动亲子早教乐园",
+  "action": {
+    "default_title": "打开小芽启蒙乐园"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "小芽启蒙乐园",
+  "short_name": "小芽启蒙",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFBF2",
+  "theme_color": "#FFFBF2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
