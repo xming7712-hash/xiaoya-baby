@@ -1,8 +1,8 @@
 /**
  * 小芽启蒙乐园 - 10本精装双语故事点读绘本（每本4页完整起承转合故事）
- * - 第1-6本配备全套24幅定制出版级水彩手绘插画（images/books/bookX_pY.jpg）
+ * - 第1-9本配备全套36幅定制出版级水彩手绘插画（images/books/bookX_pY.jpg）
  * - 每页含完整角色对话故事（中/英独立可点读）+ 重点双语词汇表（点词即读）
- * - 第7-10本配备分层绘本插画 + 画面互动热点，后续配额恢复可无缝升级水彩大图
+ * - 第10本配备分层绘本插画 + 画面互动热点，后续配额恢复可无缝升级水彩大图
  */
 window.BABY_BOOKS = [
   // ==================== 第1本：妈妈，我爱你（水彩精装） ====================
@@ -384,18 +384,20 @@ window.BABY_BOOKS = [
     ],
   },
 
-  // ==================== 第7本：小火车去海边 ====================
+  // ==================== 第7本：小火车去海边（水彩精装） ====================
   {
     id: "train_beach",
     titleZh: "小火车去海边",
     titleEn: "Little Train to the Beach",
-    tag: "交通旅行",
+    tag: "水彩精装 · 旅行",
+    coverImage: "images/books/book7_p1.jpg",
     coverBg: "linear-gradient(155deg, #D5F3F0 0%, #FFEBC8 100%)",
     spineColor: "#48A2A6",
     coverEmoji: "🚂",
     coverAccent: "🌊",
     pages: [
       {
+        image: "images/books/book7_p1.jpg",
         scene: "station",
         zh: "呜——咔嚓咔嚓！小狐狸开着蓝色小火车出发啦：“我们要去看蓝蓝的大海！”",
         en: "Choo-choo! Little Fox drove the blue train out of the station. \"We are going to the sea!\"",
@@ -404,13 +406,10 @@ window.BABY_BOOKS = [
           { en: "fox", zh: "小狐狸" },
           { en: "sea", zh: "大海" },
         ],
-        hotspots: [
-          { emoji: "🚂", zh: "小火车", en: "Train", x: 54, y: 62, size: 112, anim: "anim-chug", effect: "train" },
-          { emoji: "🦊", zh: "小狐狸", en: "Fox", x: 26, y: 58, size: 86, anim: "anim-hop", effect: "sparkle" },
-          { emoji: "💨", zh: "白烟", en: "Steam", x: 44, y: 30, size: 68, anim: "anim-balloon-rise", effect: "pop" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book7_p2.jpg",
         scene: "meadow",
         zh: "小火车穿过开满鲜花的大草原，小狗摇着尾巴跳上车厢一起去旅行！",
         en: "The train rolled past sunny flower fields, and Little Dog hopped happily aboard!",
@@ -419,13 +418,10 @@ window.BABY_BOOKS = [
           { en: "field", zh: "田野" },
           { en: "trip", zh: "旅行" },
         ],
-        hotspots: [
-          { emoji: "🐶", zh: "小狗", en: "Dog", x: 30, y: 60, size: 92, anim: "anim-hop", effect: "dog" },
-          { emoji: "🚂", zh: "小火车", en: "Train", x: 64, y: 62, size: 104, anim: "anim-chug", effect: "train" },
-          { emoji: "🌻", zh: "向日葵", en: "Sunflower", x: 84, y: 64, size: 74, anim: "anim-sun-spin", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book7_p3.jpg",
         scene: "forest",
         zh: "钻过黑黑的小山洞，大家一起喊：“一、二、三，出来啦！”前面飘来海风的味道。",
         en: "Through the cozy tunnel they went! \"One, two, three, out we come!\" They smelled the ocean breeze.",
@@ -434,13 +430,10 @@ window.BABY_BOOKS = [
           { en: "wind", zh: "海风" },
           { en: "count", zh: "数一数" },
         ],
-        hotspots: [
-          { emoji: "🚂", zh: "小火车", en: "Train", x: 50, y: 62, size: 110, anim: "anim-chug", effect: "train" },
-          { emoji: "🌳", zh: "大树", en: "Tree", x: 20, y: 54, size: 96, anim: "anim-sail", effect: "pop" },
-          { emoji: "🐦", zh: "小鸟", en: "Bird", x: 78, y: 34, size: 74, anim: "anim-fly", effect: "bird" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book7_p4.jpg",
         scene: "pond",
         zh: "哗啦啦，闪闪发光的大海到了！大家在金色沙滩上堆沙堡、捡贝壳，真开心！",
         en: "Splash! The sparkling beach was here! Everyone built sandcastles and collected pretty shells!",
@@ -449,27 +442,25 @@ window.BABY_BOOKS = [
           { en: "shell", zh: "贝壳" },
           { en: "wave", zh: "海浪" },
         ],
-        hotspots: [
-          { emoji: "🌊", zh: "海浪", en: "Wave", x: 50, y: 66, size: 104, anim: "anim-sail", effect: "boat" },
-          { emoji: "🐚", zh: "贝壳", en: "Shell", x: 26, y: 68, size: 80, anim: "anim-jiggle", effect: "pop" },
-          { emoji: "🐳", zh: "鲸鱼", en: "Whale", x: 76, y: 52, size: 94, anim: "anim-swim", effect: "fish" },
-        ],
+        hotspots: [],
       },
     ],
   },
 
-  // ==================== 第8本：种下一颗小种子 ====================
+  // ==================== 第8本：种下一颗小种子（水彩精装） ====================
   {
     id: "little_seed",
     titleZh: "种下一颗小种子",
     titleEn: "Planting a Little Seed",
-    tag: "耐心成长",
+    tag: "水彩精装 · 成长",
+    coverImage: "images/books/book8_p4.jpg",
     coverBg: "linear-gradient(155deg, #E2F6D8 0%, #FFF3C7 100%)",
     spineColor: "#75B567",
     coverEmoji: "🌻",
     coverAccent: "🌱",
     pages: [
       {
+        image: "images/books/book8_p1.jpg",
         scene: "farm",
         zh: "春天来了，小猪在温暖的泥土里挖个小洞，轻轻种下一颗圆圆的小种子。",
         en: "Spring arrived! Little Pig dug a small hole in the soil and planted a tiny round seed.",
@@ -478,13 +469,10 @@ window.BABY_BOOKS = [
           { en: "seed", zh: "种子" },
           { en: "spring", zh: "春天" },
         ],
-        hotspots: [
-          { emoji: "🐷", zh: "小猪", en: "Pig", x: 36, y: 60, size: 102, anim: "anim-jiggle", effect: "pig" },
-          { emoji: "🌰", zh: "小种子", en: "Seed", x: 66, y: 70, size: 72, anim: "anim-hop", effect: "pop" },
-          { emoji: "🏡", zh: "小屋", en: "House", x: 78, y: 42, size: 84, anim: "anim-jiggle", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book8_p2.jpg",
         scene: "meadow",
         zh: "小猪每天提着小水壶浇水：“喝吧喝吧，快快长！”太阳公公也每天来晒晒它。",
         en: "Every day Little Pig watered the seed gently, and the warm sun shone brightly on it.",
@@ -493,13 +481,10 @@ window.BABY_BOOKS = [
           { en: "grow", zh: "长大" },
           { en: "sunshine", zh: "阳光" },
         ],
-        hotspots: [
-          { emoji: "💧", zh: "水滴", en: "Water", x: 46, y: 48, size: 80, anim: "anim-hop", effect: "fish" },
-          { emoji: "🌱", zh: "小嫩芽", en: "Sprout", x: 52, y: 70, size: 88, anim: "anim-hop", effect: "sparkle" },
-          { emoji: "☀️", zh: "太阳", en: "Sun", x: 78, y: 24, size: 86, anim: "anim-sun-spin", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book8_p3.jpg",
         scene: "meadow",
         zh: "过了几天，泥土里钻出两片绿油油的小叶子，越长越高，还结出了大花苞！",
         en: "Soon two green leaves popped out of the soil! It grew taller and taller with a big bud!",
@@ -508,13 +493,10 @@ window.BABY_BOOKS = [
           { en: "tall", zh: "高高的" },
           { en: "green", zh: "绿色的" },
         ],
-        hotspots: [
-          { emoji: "🌿", zh: "绿叶", en: "Leaves", x: 50, y: 58, size: 106, anim: "anim-sail", effect: "pop" },
-          { emoji: "🐝", zh: "小蜜蜂", en: "Bee", x: 26, y: 40, size: 78, anim: "anim-fly", effect: "bee" },
-          { emoji: "🐞", zh: "小瓢虫", en: "Ladybug", x: 74, y: 66, size: 74, anim: "anim-wiggle", effect: "pop" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book8_p4.jpg",
         scene: "morning",
         zh: "哇！早晨推开窗，一朵金灿灿的大向日葵绽放了，冲着小猪露出大大微笑！",
         en: "Wow! One bright morning, a golden sunflower bloomed wide and smiled at Little Pig!",
@@ -523,27 +505,25 @@ window.BABY_BOOKS = [
           { en: "bloom", zh: "开花" },
           { en: "golden", zh: "金黄的" },
         ],
-        hotspots: [
-          { emoji: "🌻", zh: "向日葵", en: "Sunflower", x: 52, y: 52, size: 122, anim: "anim-sun-spin", effect: "sparkle" },
-          { emoji: "🐷", zh: "小猪", en: "Pig", x: 24, y: 64, size: 90, anim: "anim-hop", effect: "pig" },
-          { emoji: "🦋", zh: "花蝴蝶", en: "Butterfly", x: 78, y: 38, size: 78, anim: "anim-fly", effect: "bird" },
-        ],
+        hotspots: [],
       },
     ],
   },
 
-  // ==================== 第9本：爱刷牙的小鳄鱼 ====================
+  // ==================== 第9本：爱刷牙的小鳄鱼（水彩精装） ====================
   {
     id: "croc_teeth",
     titleZh: "爱刷牙的小鳄鱼",
     titleEn: "Little Crocodile Brushes Teeth",
-    tag: "卫生习惯",
+    tag: "水彩精装 · 习惯",
+    coverImage: "images/books/book9_p3.jpg",
     coverBg: "linear-gradient(155deg, #D9F5E3 0%, #D9F0FC 100%)",
     spineColor: "#5EB483",
     coverEmoji: "🐊",
     coverAccent: "🪥",
     pages: [
       {
+        image: "images/books/book9_p1.jpg",
         scene: "home",
         zh: "小鳄鱼最爱吃甜甜的小蛋糕和糖果，可是吃完从来不爱刷牙。",
         en: "Little Crocodile loved eating sweet cake and candy, but he never wanted to brush his teeth.",
@@ -552,13 +532,10 @@ window.BABY_BOOKS = [
           { en: "cake", zh: "小蛋糕" },
           { en: "candy", zh: "糖果" },
         ],
-        hotspots: [
-          { emoji: "🐊", zh: "小鳄鱼", en: "Crocodile", x: 38, y: 60, size: 108, anim: "anim-wiggle", effect: "pop" },
-          { emoji: "🎂", zh: "小蛋糕", en: "Cake", x: 72, y: 62, size: 84, anim: "anim-jiggle", effect: "sparkle" },
-          { emoji: "🍬", zh: "糖果", en: "Candy", x: 78, y: 38, size: 70, anim: "anim-hop", effect: "pop" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book9_p2.jpg",
         scene: "home",
         zh: "“哎呀，牙牙有点疼！”小鳄鱼捂着腮帮子。小鸟医生飞过来：“快请小牙刷帮忙吧！”",
         en: "\"Ouch, my tooth hurts!\" Bird Doctor flew over, \"Let Mr. Toothbrush help clean your teeth!\"",
@@ -567,13 +544,10 @@ window.BABY_BOOKS = [
           { en: "doctor", zh: "医生" },
           { en: "clean", zh: "干净的" },
         ],
-        hotspots: [
-          { emoji: "🐦", zh: "小鸟医生", en: "Bird doctor", x: 32, y: 42, size: 88, anim: "anim-fly", effect: "bird" },
-          { emoji: "🐊", zh: "小鳄鱼", en: "Crocodile", x: 56, y: 64, size: 104, anim: "anim-nod", effect: "pop" },
-          { emoji: "🪥", zh: "小牙刷", en: "Toothbrush", x: 80, y: 46, size: 78, anim: "anim-wiggle", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book9_p3.jpg",
         scene: "home",
         zh: "上刷刷，下刷刷，左刷刷，右刷刷！香香的白泡泡把脏东西全都赶跑啦！",
         en: "Brush up, brush down, brush all around! Minty bubbles chased all the dirt away!",
@@ -582,13 +556,10 @@ window.BABY_BOOKS = [
           { en: "bubbles", zh: "泡泡" },
           { en: "clean", zh: "刷干净" },
         ],
-        hotspots: [
-          { emoji: "🪥", zh: "小牙刷", en: "Toothbrush", x: 30, y: 54, size: 86, anim: "anim-wiggle", effect: "pop" },
-          { emoji: "🫧", zh: "泡泡", en: "Bubbles", x: 54, y: 42, size: 90, anim: "anim-balloon-rise", effect: "pop" },
-          { emoji: "🐊", zh: "小鳄鱼", en: "Crocodile", x: 68, y: 66, size: 96, anim: "anim-hop", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book9_p4.jpg",
         scene: "morning",
         zh: "小鳄鱼张开嘴哈哈一笑，露出一排亮晶晶的大白牙！每天早晚刷牙真棒！",
         en: "Little Crocodile smiled wide with shiny white teeth! Brushing every day feels wonderful!",
@@ -597,11 +568,7 @@ window.BABY_BOOKS = [
           { en: "white", zh: "雪白的" },
           { en: "every day", zh: "每一天" },
         ],
-        hotspots: [
-          { emoji: "🐊", zh: "小鳄鱼", en: "Crocodile", x: 48, y: 58, size: 112, anim: "anim-hop", effect: "sparkle" },
-          { emoji: "✨", zh: "闪闪亮", en: "Shiny", x: 26, y: 40, size: 76, anim: "anim-sun-spin", effect: "sparkle" },
-          { emoji: "🍎", zh: "红苹果", en: "Apple", x: 76, y: 64, size: 78, anim: "anim-jiggle", effect: "pop" },
-        ],
+        hotspots: [],
       },
     ],
   },
