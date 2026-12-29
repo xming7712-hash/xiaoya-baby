@@ -1,8 +1,7 @@
 /**
  * 小芽启蒙乐园 - 10本精装双语故事点读绘本（每本4页完整起承转合故事）
- * - 第1-9本配备全套36幅定制出版级水彩手绘插画（images/books/bookX_pY.jpg）
+ * - 全部10本配备全套40幅定制出版级水彩手绘插画（images/books/book1_p1.jpg ~ book10_p4.jpg）
  * - 每页含完整角色对话故事（中/英独立可点读）+ 重点双语词汇表（点词即读）
- * - 第10本配备分层绘本插画 + 画面互动热点，后续配额恢复可无缝升级水彩大图
  */
 window.BABY_BOOKS = [
   // ==================== 第1本：妈妈，我爱你（水彩精装） ====================
@@ -573,12 +572,13 @@ window.BABY_BOOKS = [
     ],
   },
 
-  // ==================== 第10本：晚安，森林朋友 ====================
+  // ==================== 第10本：晚安，森林朋友（水彩精装） ====================
   {
     id: "goodnight_forest",
     titleZh: "晚安，森林朋友",
     titleEn: "Goodnight, Forest Friends",
-    tag: "睡前故事",
+    tag: "水彩精装 · 睡前",
+    coverImage: "images/books/book10_p3.jpg",
     coverBg: "linear-gradient(155deg, #273255 0%, #445382 100%)",
     spineColor: "#1B233D",
     darkCover: true,
@@ -586,6 +586,7 @@ window.BABY_BOOKS = [
     coverAccent: "🦌",
     pages: [
       {
+        image: "images/books/book10_p1.jpg",
         scene: "night",
         zh: "夕阳慢慢落下，柔柔的蓝夜空盖在森林上，弯弯的月亮出来值班啦。",
         en: "The sun went down softly. A calm blue night covered the forest, and the moon came out.",
@@ -594,13 +595,10 @@ window.BABY_BOOKS = [
           { en: "calm", zh: "安静的" },
           { en: "moon", zh: "弯月亮" },
         ],
-        hotspots: [
-          { emoji: "🌙", zh: "月亮", en: "Moon", x: 50, y: 34, size: 110, anim: "anim-sail", effect: "sparkle" },
-          { emoji: "⭐", zh: "小星星", en: "Star", x: 24, y: 32, size: 72, anim: "anim-sun-spin", effect: "sparkle" },
-          { emoji: "🌲", zh: "大松树", en: "Pine tree", x: 78, y: 62, size: 96, anim: "anim-sail", effect: "pop" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book10_p2.jpg",
         scene: "night",
         zh: "树洞里，小松鼠用毛茸茸的大尾巴当被子盖好：“晚安，大树公公！”",
         en: "Inside the tree, Little Squirrel tucked himself under his fluffy tail, \"Goodnight, big tree!\"",
@@ -609,13 +607,10 @@ window.BABY_BOOKS = [
           { en: "tail", zh: "大尾巴" },
           { en: "blanket", zh: "小被子" },
         ],
-        hotspots: [
-          { emoji: "🐿️", zh: "小松鼠", en: "Squirrel", x: 48, y: 60, size: 104, anim: "anim-nod", effect: "pop" },
-          { emoji: "💤", zh: "睡觉觉", en: "Sleep", x: 68, y: 38, size: 72, anim: "anim-balloon-rise", effect: "sparkle" },
-          { emoji: "🌳", zh: "大树", en: "Tree", x: 24, y: 58, size: 96, anim: "anim-sail", effect: "pop" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book10_p3.jpg",
         scene: "night",
         zh: "草坪上，小鹿依偎在鹿妈妈温暖的怀里，轻轻打了个哈欠闭上眼睛。",
         en: "On the soft grass, Little Deer cuddled close to Mother Deer, yawned gently, and closed his eyes.",
@@ -624,13 +619,10 @@ window.BABY_BOOKS = [
           { en: "cuddle", zh: "依偎抱抱" },
           { en: "yawn", zh: "打哈欠" },
         ],
-        hotspots: [
-          { emoji: "🦌", zh: "小鹿", en: "Deer", x: 48, y: 60, size: 108, anim: "anim-nod", effect: "sparkle" },
-          { emoji: "⭐", zh: "小星星", en: "Star", x: 26, y: 32, size: 74, anim: "anim-sun-spin", effect: "sparkle" },
-          { emoji: "🌙", zh: "月亮", en: "Moon", x: 76, y: 30, size: 84, anim: "anim-sail", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
       {
+        image: "images/books/book10_p4.jpg",
         scene: "night",
         zh: "森林里的小动物都睡着啦。亲爱的宝宝也盖好小被子，晚安，做个甜甜的美梦！",
         en: "All the forest friends are fast asleep. Sweet dreams, dear baby. Goodnight!",
@@ -639,11 +631,7 @@ window.BABY_BOOKS = [
           { en: "sweet dreams", zh: "甜甜美梦" },
           { en: "dear baby", zh: "亲爱宝宝" },
         ],
-        hotspots: [
-          { emoji: "👶", zh: "小宝宝", en: "Baby", x: 50, y: 58, size: 108, anim: "anim-nod", effect: "sparkle" },
-          { emoji: "🧸", zh: "小熊玩偶", en: "Teddy Bear", x: 24, y: 66, size: 82, anim: "anim-wiggle", effect: "sparkle" },
-          { emoji: "🌙", zh: "弯弯月亮", en: "Moon", x: 78, y: 28, size: 84, anim: "anim-sail", effect: "sparkle" },
-        ],
+        hotspots: [],
       },
     ],
   },
