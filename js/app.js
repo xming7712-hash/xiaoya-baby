@@ -440,7 +440,7 @@
       card.style.background = item.bg;
 
       const visualHtml = item.photo
-        ? `<img class="family-photo" src="${item.photo}" alt="${item.zh}" />`
+        ? `<img class="family-photo" src="${item.photo}" alt="${item.zh}" loading="lazy" decoding="async" />`
         : item.emoji;
 
       card.innerHTML = `

@@ -202,14 +202,13 @@ const BabyBooks = (() => {
     }
   }
 
-  function preloadBookAudio(book) {
+  function preloadBookAudio(book, startIdx = 0) {
     if (!book || typeof BabyAudio === "undefined" || !BabyAudio.preloadTexts) return;
-    const pairs = [{ zh: book.titleZh, en: book.titleEn }];
-    book.pages.forEach((p) => {
-      pairs.push({ zh: p.zh, en: p.en });
-      (p.vocab || []).forEach((v) => pairs.push({ zh: v.zh, en: v.en }));
-      (p.hotspots || []).forEach((h) => pairs.push({ zh: h.zh, en: h.en }));
-    });
+    const cur = book.pages[startIdx];
+    const next = book.pages[startIdx + 1];
+    const pairs = [];
+    if (cur) pairs.push({ zh: cur.zh, en: cur.en });
+    if (next) pairs.push({ zh: next.zh, en: next.en });
     BabyAudio.preloadTexts(pairs);
   }
 
@@ -257,7 +256,7 @@ const BabyBooks = (() => {
       card.style.background = book.coverBg;
 
       const artHtml = book.coverImage
-        ? `<div class="book-cover-photo-wrap"><img class="book-cover-photo" src="${book.coverImage}" alt="${book.titleZh}" /></div>`
+        ? `<div class="book-cover-photo-wrap"><img class="book-cover-photo" src="${book.coverImage}" alt="${book.titleZh}" loading="lazy" decoding="async" /></div>`
         : `<div class="book-cover-art">
              <span class="book-cover-accent">${book.coverAccent}</span>
              <span class="book-cover-main visual-actor idle-float">${book.coverEmoji}</span>
@@ -430,7 +429,7 @@ const BabyBooks = (() => {
 
     if (page.image) {
       artBox.innerHTML = `
-        <img class="book-watercolor-img" src="${page.image}" alt="${book.titleZh} 第${pageIndex + 1}页" draggable="false" />
+        <img class="book-watercolor-img" src="${page.image}" alt="${book.titleZh} 第${pageIndex + 1}页" decoding="async" draggable="false" />
         <span class="book-swipe-hint">👈 左右滑动翻页 👉</span>
         <span class="book-page-num-badge">${pageIndex + 1}</span>
       `;

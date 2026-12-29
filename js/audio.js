@@ -14,6 +14,8 @@ const BabyAudio = (() => {
   let langMode = "both"; // 'zh' | 'en' | 'both'
   let speedPreset = "slow"; // 'slow' | 'medium' | 'normal'
   let speakToken = 0;
+  let preloadGen = 0;
+  let preloadTimer = null;
 
   const SPEED_PRESETS = {
     slow: { zh: 0.72, en: 0.58, gapMs: 220, mp3Rate: 0.95 },
@@ -119,11 +121,18 @@ const BabyAudio = (() => {
     return p;
   }
 
-  // 后台静默预热一批词条的音频，点击时零延迟瞬间出声
+  // 后台低优先级静默预热少量音频：延迟启动、单通道限流、切换页面自动取消，绝不阻塞网络和界面
   function preloadTexts(items) {
     if (!window.BABY_VOICE_MAP || !Array.isArray(items)) return;
+    preloadGen += 1;
+    const myGen = preloadGen;
+    if (preloadTimer) {
+      clearTimeout(preloadTimer);
+      preloadTimer = null;
+    }
     const urls = [];
-    items.forEach((item) => {
+    const capped = items.slice(0, 6);
+    capped.forEach((item) => {
       if (item.zh && window.BABY_VOICE_MAP.zh[item.zh]) {
         urls.push(window.BABY_VOICE_MAP.zh[item.zh]);
       }
@@ -131,19 +140,27 @@ const BabyAudio = (() => {
         urls.push(window.BABY_VOICE_MAP.en[item.en]);
       }
     });
-    // 温和并发预加载，不阻塞页面渲染
-    let idx = 0;
-    const maxConc = 4;
-    function pump() {
-      while (idx < urls.length) {
-        const u = urls[idx++];
-        if (!decodedCache.has(u) && !pendingLoads.has(u)) {
-          loadAudioBuffer(u).finally(pump);
-          return;
+    if (!urls.length) return;
+
+    preloadTimer = setTimeout(() => {
+      preloadTimer = null;
+      let idx = 0;
+      function pump() {
+        if (myGen !== preloadGen || document.hidden) return;
+        while (idx < urls.length) {
+          const u = urls[idx++];
+          if (!decodedCache.has(u) && !pendingLoads.has(u)) {
+            loadAudioBuffer(u).finally(() => {
+              if (myGen === preloadGen) {
+                setTimeout(pump, 120);
+              }
+            });
+            return;
+          }
         }
       }
-    }
-    for (let i = 0; i < maxConc; i++) pump();
+      pump();
+    }, 900);
   }
 
   function stopSfxNodes() {
@@ -159,9 +176,14 @@ const BabyAudio = (() => {
     node.onended = () => activeSfxNodes.delete(node);
   }
 
-  // 全局停止总闸：瞬间掐断所有正在播的语音、MP3、系统朗读、协程和音效
+  // 全局停止总闸：瞬间掐断所有正在播的语音、MP3、系统朗读、协程、音效与后台预加载
   function stopAll() {
     speakToken += 1;
+    preloadGen += 1;
+    if (preloadTimer) {
+      clearTimeout(preloadTimer);
+      preloadTimer = null;
+    }
     stopVoiceAudio();
     stopSfxNodes();
     if ("speechSynthesis" in window) {
